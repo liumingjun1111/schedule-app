@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专家排班 · 见诊预约 (集成存储+密码)</title>
+    <!-- Font Awesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- 引入独立样式文件 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app" id="app">
+        <header class="header">
+            <div class="header-left">
+                <div class="icon"><i class="fas fa-calendar-check"></i></div>
+                <h1>
+                    专家排班表
+                    <small>2026年6月 · 院内见诊</small>
+                </h1>
+            </div>
+            <div class="header-right">
+                <div class="admin-toggle">
+                    <span>👤 普通</span>
+                    <button class="switch" id="adminSwitch" aria-label="切换管理员模式"></button>
+                    <span>🛠️ 管理员</span>
+                </div>
+                <span class="badge" id="modeBadge">只读+预约</span>
+            </div>
+        </header>
+
+        <div class="table-wrap">
+            <table id="scheduleTable">
+                <thead id="tableHead"></thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="footer-note">
+            <span><i class="fas fa-mouse-pointer"></i> 点击单元格查看详情 / 预约</span>
+            <span><i class="fas fa-lock"></i> 管理员模式可编辑排班</span>
+            <span><i class="fas fa-clock"></i> 时段：上午 09:00-12:00 · 下午 14:00-17:00</span>
+            <span><i class="fas fa-database"></i> 数据自动保存本地</span>
+        </div>
+    </div>
+
+    <!-- ===== 模态框 ===== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modalContent">
+            <div class="modal-header">
+                <h2 id="modalTitle">专家 <small>日期</small></h2>
+                <button class="modal-close" id="modalCloseBtn">&times;</button>
+            </div>
+
+            <div class="modal-section">
+                <h4><i class="fas fa-list-ul"></i> 已有安排</h4>
+                <div id="eventListContainer" class="event-list">
+                    <span style="color:#8a9bb5; font-size:13px;">暂无安排</span>
+                </div>
+            </div>
+
+            <div class="modal-section" id="bookSection">
+                <h4><i class="fas fa-clock"></i> 可预约时段</h4>
+                <div id="timeSlotContainer" class="time-slot-grid"></div>
+                <div class="book-form" id="bookForm">
+                    <div class="form-row">
+                        <label>姓名</label>
+                        <input type="text" id="bookName" placeholder="您的姓名" />
+                    </div>
+                    <div class="form-row">
+                        <label>电话</label>
+                        <input type="text" id="bookPhone" placeholder="手机号" />
+                    </div>
+                    <div>
+                        <button class="btn-submit-book" id="bookSubmitBtn">确认预约</button>
+                        <button class="btn-cancel-book" id="bookCancelBtn">取消</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-section" id="adminSection" style="display:none;">
+                <h4><i class="fas fa-pen"></i> 管理员编辑</h4>
+                <div class="admin-add">
+                    <input type="text" id="adminNewEvent" placeholder="输入新安排（如‘香港会’）" />
+                    <button id="adminAddBtn">添加</button>
+                </div>
+                <div style="margin-top:8px; font-size:13px; color:#5a6e8a;">
+                    <i class="fas fa-info-circle"></i> 点击安排旁的 <strong>✕</strong> 可删除
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入独立脚本文件 -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script> -->
+    <script type="importmap">
+{
+    "imports": {
+        "@supabase/supabase-js": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
+    }
+}
+</script>
+<script type="module" src="script.js"></script>
+</body>
+</html>
